@@ -169,5 +169,20 @@ begin
   end if;
 end $$;
 
+-- ---------- Exportação MIRA: não pode ignorar os perfis ----------
+do $
+declare a uuid := 'aaaaaaaa-0000-0000-0000-000000000002';
+        adm uuid := 'aaaaaaaa-0000-0000-0000-000000000001';
+begin
+  begin
+    perform teste_conta(a, 'select count(*) from mira_lote(null,null)');
+    raise exception 'Atendente não devia poder exportar o lote MIRA';
+  exception when insufficient_privilege then
+    null;
+  end;
+  -- Mesmo sem registros completos, o acesso do administrador é permitido.
+  perform teste_conta(adm, 'select count(*) from mira_lote(null,null)');
+end $;
+
 drop function teste_conta(uuid, text);
 select 'TESTES DE RLS PASSARAM' as resultado;
