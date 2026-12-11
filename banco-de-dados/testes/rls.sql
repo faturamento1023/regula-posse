@@ -170,7 +170,7 @@ begin
 end $$;
 
 -- ---------- Exportação MIRA: não pode ignorar os perfis ----------
-do $
+do $$
 declare a uuid := 'aaaaaaaa-0000-0000-0000-000000000002';
         adm uuid := 'aaaaaaaa-0000-0000-0000-000000000001';
 begin
@@ -182,7 +182,7 @@ begin
   end;
   -- Mesmo sem registros completos, o acesso do administrador é permitido.
   perform teste_conta(adm, 'select count(*) from mira_lote(null,null)');
-end $;
+end $$;
 
 drop function teste_conta(uuid, text);
 select 'TESTES DE RLS PASSARAM' as resultado;
