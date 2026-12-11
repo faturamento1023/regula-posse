@@ -3033,7 +3033,7 @@ AS $function$
   ) t(problema, solicitacoes, como_resolver)
   where t.solicitacoes > 0
   order by t.solicitacoes desc
-$function$
+$function$;
 
 
 -- MIGRACAO-010-FIM
